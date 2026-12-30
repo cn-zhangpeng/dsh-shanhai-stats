@@ -26,9 +26,9 @@ DeepSeek Harness 用量统计插件（山海紫穹系列）。
 
 | 项目 | 范围 | 说明 |
 |---|---|---|
-| DSH | `>=0.2.0 <0.3.0`（`package.json` `engines.dsh`） | 验证基线：DSH 0.2.2-rc.3 |
+| DSH | `^0.4.0-rc.1`（`package.json` `engines.dsh`） | 验证基线：DSH 0.4.0-rc.2 |
 | Node.js | `>=24.9.0`（`package.json` `engines.node`） | 与 DSH 运行时要求一致 |
-| 第三方运行依赖 | 无 | 只用 DSH 注入的 `sessionQuery` / `workspaceRegistry` / `timer`，以及可选的 `webServer` |
+| 第三方运行依赖 | 无 | 只用 DSH 注入的 `sessionQuery` / `workspaceRegistry` / `std:timer`，以及可选的 `webServer` |
 
 `engines.dsh` 由 DSH 安装器与 profile 启动检查：运行中的 DSH 不满足该范围时，安装或启动会被拒绝。
 
@@ -57,7 +57,7 @@ dsh plugin --profile web add dsh-shanhai-stats
 
 > 锁定版本安装（更安全，推荐生产环境）：
 > ```bash
-> dsh plugin --profile web add dsh-shanhai-stats@1.1.5
+> dsh plugin --profile web add dsh-shanhai-stats@1.1.6
 > ```
 
 也可以从 GitHub 安装尚未发布到 npm 的分支 / 提交：

@@ -4,7 +4,7 @@
 
 This document answers the three findings from the DSH STORE automation (issue #768): explicit compatibility declarations, documented permissions/boundaries, and disposable-Profile install/start/uninstall evidence.
 
-- 插件版本 / Plugin version: **1.1.5**（复核实测证据采集于 1.1.2；1.1.3–1.1.5 仅改客户端渲染与按天窗口口径，Host 权限 / 路由无新增，见 §3 说明）
+- 插件版本 / Plugin version: **1.1.6**（复核实测证据采集于 1.1.2；后续版本调整了客户端渲染、按天窗口口径与 DSH 0.4 接口兼容，Host 权限 / 路由无新增，见 §3 说明）
 - 复核日期 / Date: **2026-11-18**
 - 仓库 / Repository: <https://github.com/cn-zhangpeng/dsh-shanhai-stats>
 
@@ -15,13 +15,13 @@ This document answers the three findings from the DSH STORE automation (issue #7
 ```json
 "engines": {
   "node": ">=24.9.0",
-  "dsh": ">=0.2.0 <0.3.0"
+  "dsh": "^0.4.0-rc.1"
 }
 ```
 
 | 项目 / Item | 声明 / Declared | 验证基线 / Verified against |
 |---|---|---|
-| DSH | `>=0.2.0 <0.3.0` (`engines.dsh`) | 0.2.2-rc.3 |
+| DSH | `^0.4.0-rc.1` (`engines.dsh`) | 0.4.0-rc.2 |
 | Node.js | `>=24.9.0` (`engines.node`) | v24.18.1 |
 | 第三方运行依赖 / Runtime deps | 无 / none | Only DSH-injected services |
 
@@ -32,8 +32,8 @@ The Node range matches the `engines.node` of the running DSH runtime (`@deepseek
 ### Dependencies
 
 - **No third-party runtime dependencies.** `dependencies` and `peerDependencies` are empty.
-- Host half uses only DSH-injected services: `sessionQuery`, `workspaceRegistry`, `timer`, and the optional `webServer`.
-- Client half imports only the DSH client runtime modules declared in `dsh.client.inject` (`@deepseek-ai/dsh-client-runtime`, `@deepseek-ai/dsh-client-ui-slots`).
+- Host half uses only DSH-injected services: `sessionQuery`, `workspaceRegistry`, `std:timer`, and the optional `webServer`.
+- Client half imports only the DSH client runtime modules declared in `dsh.client.inject` (`@deepseek-ai/dsh-client-ui-slots`).
 - **No install-time code execution:** there is no `preinstall` / `install` / `postinstall` / `prepare` script. `scripts.test` is a local test runner only.
 
 ### Permissions and failure bounds
@@ -149,7 +149,7 @@ export DSH_HOME="$(mktemp -d)"
 dsh --profile storecheck --from-default-profile web
 
 # 3. Install the plugin (local checkout or GitHub ref)
-dsh plugin --profile storecheck add github:cn-zhangpeng/dsh-shanhai-stats#v1.1.5
+dsh plugin --profile storecheck add github:cn-zhangpeng/dsh-shanhai-stats#v1.1.6
 
 # 4. Start and open the printed URL
 dsh --profile storecheck --port 31999

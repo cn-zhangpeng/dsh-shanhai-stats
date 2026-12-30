@@ -85,7 +85,7 @@ const ctx = {
 // ---------- 运行 ----------
 console.log('导出检查:')
 check('name = dsh-shanhai-stats', name === 'dsh-shanhai-stats', name)
-check('inject 含 sessionQuery/workspaceRegistry/timer', ['sessionQuery', 'workspaceRegistry', 'timer'].every((x) => inject.includes(x)))
+check('inject 含 sessionQuery/workspaceRegistry/std:timer', ['sessionQuery', 'workspaceRegistry', 'std:timer'].every((x) => inject.includes(x)))
 check('apply 是函数', typeof apply === 'function')
 check('默认导出一致', typeof (await import('../lib/index.js')).default === 'object')
 
